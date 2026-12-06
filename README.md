@@ -73,6 +73,12 @@ python -m uvicorn main:app --reload
 
 `.env.example` documents the available settings. The app does not load that file automatically; set environment variables in your shell or deployment environment.
 
+### Deploying on Vercel
+
+Vercel can detect the FastAPI app from the root `main.py` and install packages from `requirements.txt`. Keep the project root as the Vercel root directory and redeploy after pushing changes.
+
+Set a strong `SESSION_SECRET` in the Vercel project environment variables. If `DATABASE_URL` is not set, the app uses `/tmp/foodbridge.db` on Vercel so the function can start. This temporary database is not durable: data can disappear when the function restarts. Configure a persistent database with `DATABASE_URL` before using the deployed app for real accounts or donations.
+
 ## Project structure
 
 ```text
@@ -80,7 +86,7 @@ FoodBridge_FastAPI_SQLite/
 ├── main.py             # FastAPI app, API routes, and database models
 ├── templates/
 │   └── index.html      # Website interface and browser-side logic
-├── static/             # Static assets
+├── static/             # Static assets (kept in Git with .gitkeep)
 ├── requirements.txt    # Python dependencies
 ├── run_windows.bat     # Windows setup and launch helper
 └── .env.example        # Example configuration (no real secrets)

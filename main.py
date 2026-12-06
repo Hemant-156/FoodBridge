@@ -9,7 +9,9 @@ from itsdangerous import URLSafeSerializer, BadSignature
 import os
 
 BASE_DIR=os.path.dirname(os.path.abspath(__file__))
-DATABASE_URL=os.getenv("DATABASE_URL","sqlite:///./foodbridge.db")
+DATABASE_URL=os.getenv("DATABASE_URL")
+if not DATABASE_URL:
+ DATABASE_URL="sqlite:////tmp/foodbridge.db" if os.getenv("VERCEL") else "sqlite:///./foodbridge.db"
 engine=create_engine(DATABASE_URL,connect_args={"check_same_thread":False} if DATABASE_URL.startswith("sqlite") else {})
 SessionLocal=sessionmaker(bind=engine,autoflush=False,autocommit=False)
 Base=declarative_base()
