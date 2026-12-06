@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local database files may contain personal account and contact data.
+foodbridge.db
+foodbridge.db-*
+
+# Local secrets
+.env
+.env.*
+!.env.example
